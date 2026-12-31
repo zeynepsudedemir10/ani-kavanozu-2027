@@ -2,6 +2,8 @@
 
 Her hafta bittiğinde o haftanın güzel bir anını yazıp kavanoza attığın, 31 Aralık 2027'de hepsini birden açıp okuduğun dijital bir anı kavanozu.
 
+**Kavanozu aç:** https://zeynepsudedemir10.github.io/ani-kavanozu-2027/
+
 ![Kavanozun yıl boyunca dolması](kavanoz-dolum.png)
 
 *Görseldeki kağıtlar deneme notlarıdır.*
@@ -11,15 +13,21 @@ Her hafta bittiğinde o haftanın güzel bir anını yazıp kavanoza attığın,
 - Bir haftaya ancak o hafta bitince yazılabiliyor. İlk kağıt 8 Ocak 2027 Cuma günü açılıyor.
 - Kaçırılan haftalara sonradan yazılabiliyor.
 - Atılan not kavanoz açılana kadar görünmüyor, yalnızca son atılan not geri alınabiliyor.
-- 52 yuvarlak, hangi haftaların dolu olduğunu gösteriyor.
 - 31 Aralık 2027'de "Kavanozu aç" düğmesi çıkıyor ve bütün notlar sırayla okunuyor.
 
-## Teknik
+## Notlar nerede duruyor?
 
-Tek dosya: `index.html`. HTML, CSS ve JavaScript ile yazıldı, derleme adımı yok. Kavanoz ve kağıtlar kodla çizilen SVG'ler.
+Yalnızca kavanozu kullandığın cihazdaki tarayıcıda (`localStorage`). Hiçbir not bu depoya ya da bir sunucuya gitmez. Tarayıcı verileri silinirse notlar da silinir, bu yüzden sayfadaki **Yedeğimi indir** düğmesini ayda bir kullan.
 
-Notlar bu depoda **değil**. Sayfa bir Claude artifact'i olarak çalışıyor ve notları oradaki özel veritabanında (`claude.use('db')`) saklıyor. `index.html` başka bir yerde açılırsa tasarım görünür ama not kaydedilmez.
+iPhone'da ilk notunu yazmadan önce sayfayı ana ekrana ekle ve hep oradan aç.
+
+## Dosyalar
+
+- `index.html`: web sürümü. HTML, CSS ve JavaScript, derleme adımı yok.
+- `claude/index.html`: Claude artifact sürümü. Notları Claude'daki özel veritabanında saklar, yalnızca Claude içinde kayıt yapar.
 
 ## Kaynak
 
 Fikir, [Psikolog Eylül Özgün'ün paylaşımından](https://www.tiktok.com/@psk.eylulozgun/photo/7724421097743076628) geliyor. Dijital tasarım Claude ile birlikte yapıldı.
+
+Zeynep Sude Demir
