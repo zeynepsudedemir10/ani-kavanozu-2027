@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027 anı kavanozu</title>
-<meta name="claude:search" content="Dijital bir anı kavanozu (memory jar, good things jar). Her hafta bitince o haftanın güzel bir anı yazılıp cam kavanoza atılır; notlar 31 Aralık 2027'ye kadar kapalı kalır, o gün hepsi birlikte okunur. Sıcak kum tonlu duvar, pencere ışığı ve renkli rulo kağıtlarla dolan çizim bir kavanoz. Notlara fotoğraf ve video eklenir; altta aylık takvimde her gün en çok iki duyguyla boyanan bir duygu günlüğü (mood tracker, year in pixels) vardır.">
+<meta name="claude:search" content="Dijital bir anı kavanozu (memory jar, good things jar). Her hafta bitince o haftanın güzel bir anı yazılıp cam kavanoza atılır; notlar 31 Aralık 2027'ye kadar kapalı kalır, o gün hepsi birlikte okunur. Sıcak kum tonlu duvar, pencere ışığı ve renkli rulo kağıtlarla dolan çizim bir kavanoz. Notlara fotoğraf ve video eklenir; altta aylık takvimde her gün en çok iki duyguyla boyanan bir duygu günlüğü (mood tracker, year in pixels) vardır. Boyanan gün için Claude o duyguya göre bir günün sözü yazar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{--wall:#cbbbaa;--shelf:#a8917d;--ink:#2f241d;--soft:#54453a;--paper:#fbf5e9;--plum:#6b3145}
@@ -77,21 +77,8 @@ select{min-height:44px;border:1px solid #bba993;border-radius:12px;background:#f
 </style>
 <section id="year"><div class="wrap"><div class="row"><b id="full">52 haftanın 0'ı dolu</b><span id="left"></span></div>
 <div id="dots" aria-hidden="true"></div>
-<div class="row" style="margin:20px 0 0"><button id="open" hidden>Kavanozu aç</button><button class="quiet" id="demo" type="button">Yıl boyunca nasıl dolacak, sonunda nasıl açılacak?</button></div></div></section>
+<div class="row" style="margin:20px 0 0"><button id="open" hidden>Kavanozu aç</button></div></div></section>
 
-<style>
-#read{background:var(--plum);color:#fff;padding-block:clamp(32px,5vw,64px)}#read p{margin-top:8px}
-#read .quiet{color:#fff}
-#papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px;margin-top:28px;align-items:start}
-#papers article{background:var(--c);color:var(--ink);padding:18px 20px 22px;border-radius:3px;transform:rotate(var(--r));animation:un .6s both;animation-delay:var(--d);transform-origin:top}
-#papers img,#papers video{width:100%;display:block;border-radius:3px;margin-top:12px;background:#0002}
-#papers small{font-size:14px;color:var(--soft)}#papers div{font:600 25px/1.2 Caveat,cursive;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
-#fill{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 40px;padding:24px 20px 18px;background:var(--wall);color:var(--ink);border-radius:4px}
-#fill figure{margin:0;text-align:center}#fill svg{width:100%;max-width:200px;display:block;margin:auto}#fill figcaption{margin-top:8px;font-weight:600;line-height:1.35}#fill span{display:block;font-weight:400;font-size:14px}
-@media(max-width:600px){#fill{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
-@keyframes un{from{opacity:0;transform:rotate(var(--r)) scaleY(.1)}}
-</style>
-<section id="read" hidden><div class="wrap"><div id="grow" hidden><h2 id="gh" tabindex="-1">Kavanozun böyle dolacak</h2><p>Her hafta bir not atarsan yıl boyunca böyle görünür.</p><div id="fill"></div></div><h2 id="rh" tabindex="-1"></h2><p id="rp"></p><div id="papers"></div><div id="msum" hidden></div><button class="quiet" id="close" type="button" style="margin-top:20px">Kapat</button></div></section>
 
 <style>
 #daily{background:var(--paper);padding-block:clamp(32px,5vw,60px)}#daily h2+p{margin-top:8px;color:var(--soft)}
@@ -106,15 +93,34 @@ select{min-height:44px;border:1px solid #bba993;border-radius:12px;background:#f
 #moods{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 12px}#moods button{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border:2px solid #dccfbc;border-radius:99px;padding:6px 18px 6px 10px}
 #moods i{width:24px;height:24px;border-radius:50%}#moods [aria-pressed=true]{border-color:var(--ink)}
 #mmsg{min-height:1.55em}#when,#later{color:var(--soft);margin-top:6px}
+#askq{margin-top:10px}#qmsg{margin-top:6px}#qmsg:empty{display:none}
+#quote{margin:16px 0 14px;padding:20px 22px 22px;border-radius:3px;background:var(--c);font:600 27px/1.25 Caveat,cursive;max-width:460px;overflow-wrap:anywhere;box-shadow:0 12px 24px -18px #2f241d99}
 #sum{margin-top:36px}.bars{margin:18px 0 12px;display:grid;gap:10px}.bars div{display:grid;grid-template-columns:84px minmax(0,1fr) 72px;gap:12px;align-items:center}.bars i{height:26px;border-radius:99px;min-width:4px}.bars b{text-align:right}
 #msum{background:var(--paper);color:var(--ink);border-radius:4px;padding:22px 20px;margin-top:28px;max-width:640px}#read #msum p{margin-top:0}
 @media(max-width:760px){#two{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="daily"><div class="wrap"><h2>Günlük duygularım</h2><p>Her gece 23.30'da o günün yuvarlağı açılır. Kaçırdığın günü sonradan da boyayabilirsin.</p>
+<section id="daily"><div class="wrap"><h2>Günlük duygularım</h2><p>Her gece 23.30'da o günün yuvarlağı açılır. Kaçırdığın günü sonradan da boyayabilirsin. Boyadıktan sonra o günün sözünü al, gününe dokununca yine görürsün.</p>
 <div id="two"><div><div class="mon"><button id="prev" type="button" aria-label="Önceki ay">‹</button><span id="mname" aria-live="polite"></span><button id="next" type="button" aria-label="Sonraki ay">›</button></div>
 <div class="wd" aria-hidden="true"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div><div id="cal"></div></div>
-<div><p id="ask"></p><div id="moods"></div><p id="mmsg" role="status">Günlüğün yükleniyor…</p><p id="when"></p><p id="later">Yıl özetin 31 Aralık 2027 gecesi 23.30'da burada açılacak.</p></div></div>
+<div><p id="ask"></p><div id="moods"></div><p id="mmsg" role="status">Günlüğün yükleniyor…</p><button id="askq" type="button" hidden>Günün sözünü al</button><blockquote id="quote" hidden></blockquote><p id="qmsg" role="status"></p><p id="when"></p><p id="later">Yıl özetin 31 Aralık 2027 gecesi 23.30'da burada açılacak.</p></div></div>
 <div id="sum" hidden><h2>2027'de böyle hissettin</h2><div id="sumin"></div></div></div></section>
+
+<style>#how{background:var(--shelf);padding-block:20px}#how:has(#demo[hidden]){display:none}#how button{text-align:left}</style>
+<section id="how"><div class="wrap"><button class="quiet" id="demo" type="button">Yıl boyunca nasıl dolacak, sonunda nasıl açılacak?</button></div></section>
+
+<style>
+#read{background:var(--plum);color:#fff;padding-block:clamp(32px,5vw,64px)}#read p{margin-top:8px}
+#read .quiet{color:#fff}
+#papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px;margin-top:28px;align-items:start}
+#papers article{background:var(--c);color:var(--ink);padding:18px 20px 22px;border-radius:3px;transform:rotate(var(--r));animation:un .6s both;animation-delay:var(--d);transform-origin:top}
+#papers img,#papers video{width:100%;display:block;border-radius:3px;margin-top:12px;background:#0002}
+#papers small{font-size:14px;color:var(--soft)}#papers div{font:600 25px/1.2 Caveat,cursive;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+#fill{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 40px;padding:24px 20px 18px;background:var(--wall);color:var(--ink);border-radius:4px}
+#fill figure{margin:0;text-align:center}#fill svg{width:100%;max-width:200px;display:block;margin:auto}#fill figcaption{margin-top:8px;font-weight:600;line-height:1.35}#fill span{display:block;font-weight:400;font-size:14px}
+@media(max-width:600px){#fill{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+@keyframes un{from{opacity:0;transform:rotate(var(--r)) scaleY(.1)}}
+</style>
+<section id="read" hidden><div class="wrap"><div id="grow" hidden><h2 id="gh" tabindex="-1">Kavanozun böyle dolacak</h2><p>Her hafta bir not atarsan yıl boyunca böyle görünür.</p><div id="fill"></div></div><h2 id="rh" tabindex="-1"></h2><p id="rp"></p><div id="papers"></div><div id="msum" hidden></div><button class="quiet" id="close" type="button" style="margin-top:20px">Kapat</button></div></section>
 </main>
 <style>footer{background:var(--shelf);font-size:14px;text-align:center;padding:18px 16px 22px}</style>
 <footer>Zeynep Sude Demir – 2027 anı kavanozu</footer>
@@ -204,7 +210,7 @@ const day=(m,d)=>new Date(2027,m,d),opensAt=d=>new Date(d.getFullYear(),d.getMon
 const clean=a=>[...new Set(Array.isArray(a)?a:[])].filter(k=>MOOD.some(m=>m[0]==k)).slice(0,2);
 const paint=a=>a.length==2?`linear-gradient(135deg,${col(a[0])} 50%,${col(a[1])} 50%)`:a.length?col(a[0]):'';
 const latest=()=>{const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n>=opensAt(n)?0:1));return t<START?null:t>END?END:t};
-let moods={},mood=false,saving=false,sel=latest(),seen=sel&&key(sel),month=null;
+let quotes={},sample=null,asking='',qerr={},moods={},mood=false,saving=false,sel=latest(),seen=sel&&key(sel),month=null;
 const nowMonth=()=>{const n=new Date();return n<START?0:n>=new Date(2028,0,1)?11:n.getMonth()};
 function sums(counts,total){const top=Math.max(1,...MOOD.map(m=>counts[m[0]]||0));
   return `<div class="bars">${MOOD.map(([k,n,c])=>`<div><span>${n}</span><i style="width:${(counts[k]||0)/top*100}%;background:${c}"></i><b>${counts[k]||0} gün</b></div>`).join('')}</div><p>${total} günü işaretledin. İki duygu seçtiğin günler ikisinde de sayılır.</p>`}
@@ -220,16 +226,41 @@ function cal(){
   $('ask').textContent=!sel?"Bugün en çok nasıl hissettin?":key(sel)==today?'Bugün en çok nasıl hissettin?':`${fmt(sel)} günü en çok nasıl hissettin?`;
   document.querySelectorAll('#moods button').forEach(b=>{const on=a.includes(b.dataset.k);b.setAttribute('aria-pressed',on);b.disabled=!mood||!sel||saving||(a.length==2&&!on)});
   if(!saving)$('mmsg').textContent=!mood?$('mmsg').textContent:a.length==2?'İki duygu seçtin. Değiştirmek için seçili olana dokun.':a.length?'Kaydedildi. İstersen ikinci bir duygu ekle.':sel&&!(!openNow&&key(sel)!=today&&a.length)?'En fazla iki duygu seçebilirsin.':'';
+  const sk=sel?key(sel):'',q=quotes[sk];$('quote').hidden=!q;if(q){$('quote').textContent=q;$('quote').style.setProperty('--c',a.length?col(a[0]):'#f1dfa6')}
+  $('askq').hidden=!mood||!sample||!a.length||!!q;$('askq').disabled=!!asking||saving;$('askq').textContent=asking&&asking==sk?'Sözün yazılıyor…':'Günün sözünü al';
+  $('qmsg').textContent=q||asking==sk?'':qerr[sk]||'';
   $('when').textContent=now<START||now>=new Date(2028,0,1)?'':openNow?'Bugünün yuvarlağı açık.':"Bugünün yuvarlağı bu gece 23.30'da açılacak.";
   const fin=now>=opensAt(END);$('sum').hidden=!fin;$('later').hidden=fin;
   if(fin){const c={};Object.values(moods).forEach(a=>a.forEach(k=>c[k]=(c[k]||0)+1));$('sumin').innerHTML=sums(c,Object.keys(moods).length)}}
 $('moods').innerHTML=MOOD.map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="false" disabled><i style="background:${c}"></i>${n}</button>`).join('');
 $('prev').onclick=$('next').onclick=e=>{month=+e.currentTarget.dataset.m;cal()};
 $('cal').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||saving)return;sel=day(+b.dataset.m,+b.dataset.d);month=+b.dataset.m;cal()};
+const write=k=>{const m=moods[k]||[],q=quotes[k];return m.length||q?db.doc('moods/'+k).set({m,at:Date.now(),...(q?{q}:{})}):db.doc('moods/'+k).delete()};
+// Günün sözü: yalnızca düğmeye basınca, günde bir kez Claude'a yazdırılır ve güne kaydedilir
+const WHY={not_granted:"Söz için Claude'a izin vermen gerekiyor. Sayfayı yenileyip izin verebilirsin.",rate_limited:'Claude kullanım hakkın şu an dolu olabilir. Sonra tekrar dene, günün burada bekler.',session_expired:'Claude oturumun kapanmış. Yeniden giriş yapıp tekrar dene.',sampling_disabled:'Bu hesapta söz özelliği kullanılamıyor.'};
+$('askq').onclick=async()=>{if(!sel||!sample||asking||saving)return;const k=key(sel),m=moods[k]||[];if(!m.length||quotes[k])return;
+  asking=k;delete qerr[k];month=sel.getMonth();cal();let got='';
+  const old=Object.keys(quotes).sort().slice(-15).map(x=>'- '+quotes[x]).join('\n');
+  try{const o=await sample(`Bir günlük sayfası için "günün sözü" yaz. Sayfanın sahibi genç bir kadın, bugün en çok şunu hissettiğini işaretledi: ${m.map(name).join(' ve ').toLocaleLowerCase('tr')}.
+
+Kurallar:
+- Türkçe, tek bir söz: en fazla iki kısa cümle, 25 kelimeyi geçmesin.
+- Ona "sen" diye, sıcak ve sade bir dille seslen. İki duygu varsa ikisini de gözet.
+- Zor bir duyguysa önce onu anla; neşeye zorlama, "her şey güzel olacak" gibi klişe kurma, öğüt verme, teşhis koyma.
+- Güzel bir duyguysa o anın tadını çıkarmasına eşlik et.
+- Özgün olsun. Kimseden alıntı yapma, isim verme, emoji ve tırnak kullanma.
+- Yaşadığı olaylar hakkında tahmin yürütme; yalnızca duyguyu biliyorsun.
+${old?'- Şu eski sözlere benzemesin:\n'+old+'\n':''}
+Yalnızca sözü yaz, başka hiçbir şey ekleme.`,{cache:false,modelTier:'default'});
+    got=o.truncated?'':o.text.trim().replace(/^["“”']+|["“”']+$/g,'').slice(0,400);if(!got)throw{code:'empty'}}
+  catch(e){qerr[k]=WHY[e?.code]||'Söz şu an yazılamadı, tekrar dene.'}
+  if(got){while(saving)await new Promise(r=>setTimeout(r,50));quotes[k]=got;saving=true;
+    try{await write(k)}catch{delete quotes[k];qerr[k]='Söz kaydedilemedi, tekrar dene.'}saving=false}
+  asking='';cal()};
 $('moods').onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled||!sel||saving)return;
   const k=key(sel),f=b.dataset.k,was=moods[k]||[],a=was.includes(f)?was.filter(x=>x!=f):[...was,f];if(a.length>2||new Date()<opensAt(sel))return;
   month=sel.getMonth();saving=true;if(a.length)moods[k]=a;else delete moods[k];cal();let bad=false;
-  try{a.length?await db.doc('moods/'+k).set({m:a,at:Date.now()}):await db.doc('moods/'+k).delete()}
+  try{await write(k)}
   catch{bad=true;if(was.length)moods[k]=was;else delete moods[k]}
   saving=false;cal();if(bad)$('mmsg').textContent='Kaydedilemedi, tekrar dene.';$('moods').querySelector(`[data-k="${f}"]`).focus()};
 setInterval(()=>{const l=latest();if((l&&key(l))!==(seen||null))cal()},15000);
@@ -240,8 +271,9 @@ draw();cal();document.addEventListener('visibilitychange',()=>{if(!document.hidd
   const shut=()=>{mood=false;$('mmsg').textContent='Günlüğe yalnızca sahibi yazabilir.';cal()};
   const off=()=>{clearTimeout(slow);shut();say("Bu kavanoza yalnızca sahibi not atabilir. Seninse Claude hesabınla giriş yapıp yeniden aç; değilse kendi kopyanı oluşturup kendi kavanozunu doldurabilirsin.")};
   try{db=window.claude?.use?await claude.use('db'):null;if(!db)return off();
+    claude.use('sample').then(x=>{sample=x;cal()}).catch(()=>{});
     claude.use('assets').then(a=>{assets=a;lock()}).catch(()=>{});
-    db.collection('moods').limit(400).onSnapshot(s=>{if(saving)return;moods={};s.docs.forEach(d=>{const a=clean(d.data().m);if(a.length&&/^2027-\d\d-\d\d$/.test(d.id))moods[d.id]=a});mood=true;cal()},shut);
+    db.collection('moods').limit(400).onSnapshot(s=>{if(saving)return;moods={};quotes={};s.docs.forEach(d=>{if(!/^2027-\d\d-\d\d$/.test(d.id))return;const v=d.data(),a=clean(v.m);if(a.length)moods[d.id]=a;if(typeof v.q=='string'&&v.q)quotes[d.id]=v.q});mood=true;cal()},shut);
     db.collection('notes').orderBy('at').limit(500).onSnapshot(s=>{clearTimeout(slow);notes=s.docs.map(d=>({id:d.id,...d.data()}));ready=true;
       if(!last&&/yükleniyor|ulaşıl|sahibi/.test($('say').textContent))say(notes.length||!done()?'':'Kavanoz boş, ilk notunu bekliyor.');draw()},off)}catch{off()}
 })();

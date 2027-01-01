@@ -30,10 +30,11 @@ iPhone'da ilk notunu yazmadan önce sayfayı ana ekrana ekle ve hep oradan aç.
 
 - Her nota en fazla 4 fotoğraf ya da video eklenebiliyor.
 - **Günlük duygularım:** her günün yuvarlağı o gece 23.30'da açılıyor ve en çok iki duyguyla boyanıyor. Yıl sonunda hangi duygunun kaç gün yaşandığı özetleniyor.
+- **Günün sözü:** gün boyandıktan sonra düğmeye basınca Claude o duyguya göre kısa bir söz yazıyor (`claude.use('sample')`). Her güne tek söz var.
 
 <img src="claude/duygu-gunlugu.png" alt="Günlük duygular takvimi" width="320">
 
-*Görseldeki günler deneme verisidir. Web sürümünde bu iki özellik yok.*
+*Görseldeki günler deneme verisidir. Web sürümünde bu özellikler yok.*
 
 ## Kaynak
 
