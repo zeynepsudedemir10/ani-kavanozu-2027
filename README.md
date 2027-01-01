@@ -26,6 +26,15 @@ iPhone'da ilk notunu yazmadan önce sayfayı ana ekrana ekle ve hep oradan aç.
 - `index.html`: web sürümü. HTML, CSS ve JavaScript, derleme adımı yok.
 - `claude/index.html`: Claude artifact sürümü. Notları Claude'daki özel veritabanında saklar, yalnızca Claude içinde kayıt yapar.
 
+## Claude sürümündeki ek özellikler
+
+- Her nota en fazla 4 fotoğraf ya da video eklenebiliyor.
+- **Günlük duygularım:** her günün yuvarlağı o gece 23.30'da açılıyor ve en çok iki duyguyla boyanıyor. Yıl sonunda hangi duygunun kaç gün yaşandığı özetleniyor.
+
+<img src="claude/duygu-gunlugu.png" alt="Günlük duygular takvimi" width="320">
+
+*Görseldeki günler deneme verisidir. Web sürümünde bu iki özellik yok.*
+
 ## Kaynak
 
 Fikir, [Psikolog Eylül Özgün'ün paylaşımından](https://www.tiktok.com/@psk.eylulozgun/photo/7724421097743076628) geliyor. Dijital tasarım Claude ile birlikte yapıldı.
